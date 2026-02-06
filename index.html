@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🫦 For My Sunflower</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pitch-black: #0a0a0a;
+            --lipstick: #b30000;
+            --paper-white: #fcfcfc;
+        }
+
+        body {
+            background-color: var(--pitch-black);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        /* CSS Lipstick Mark */
+        .kiss {
+            position: absolute;
+            width: 45px;
+            height: 28px;
+            background: var(--lipstick);
+            border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+            opacity: 0.8;
+            filter: blur(0.3px);
+            z-index: 5;
+        }
+
+        .kiss::before {
+            content: '';
+            position: absolute;
+            top: 48%;
+            left: 15%;
+            width: 70%;
+            height: 1px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .stack {
+            position: relative;
+            width: 320px;
+            height: 450px;
+            cursor: pointer;
+        }
+
+        .card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--paper-white);
+            padding: 40px 25px;
+            box-sizing: border-box;
+            border-radius: 2px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 4px solid #ddd;
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--lipstick);
+            font-size: 2.4rem;
+            margin: 0 0 15px 0;
+        }
+
+        p {
+            font-family: 'La Belle Aurore', cursive;
+            font-size: 1.6rem;
+            line-height: 1.2;
+            color: #111;
+            margin: 0;
+        }
+
+        .tagline {
+            margin-top: 30px;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        /* Animation: Slide & Fade */
+        .exit {
+            transform: translateX(120%) rotate(15deg) !important;
+            opacity: 0;
+        }
+
+        .hint {
+            position: absolute;
+            bottom: 30px;
+            color: var(--lipstick);
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stack" id="mainStack">
+        
+        <div class="card" style="z-index: 1;">
+            <div class="kiss" style="bottom: 20px; right: 20px;"></div>
+            <h2>Wanna Bet?</h2>
+            <p>I promise to be the biggest distraction you’ve ever had. Happy Valentine’s Day, Sunflower. Come find me.</p>
+            <div class="tagline">YOUR FAVORITE PROBLEM 🫦</div>
+        </div>
+
+        <div class="card" style="z-index: 2;">
+            <div class="kiss" style="top: 20px; left: 10px; transform: rotate(-15deg);"></div>
+            <h2>The "Quiet" Rule</h2>
+            <p>I’ll help you sneak that 2 AM food past your mom... but only if you can keep me quiet while we eat it. Good luck with that.</p>
+            <div class="tagline">CHALLENGE ACCEPTED 🔥</div>
+        </div>
+
+        <div class="card" style="z-index: 3;">
+            <div class="kiss" style="bottom: 50%; right: 10px; opacity: 0.4;"></div>
+            <h2>The Real Show</h2>
+            <p>I promise to pick the longest movies for our "marathons" just so we have more time to not watch them at all. Your move.</p>
+            <div class="tagline">SCREEN TIME: 0 MINS 🎬</div>
+        </div>
+
+        <div class="card" style="z-index: 4;">
+            <div class="kiss" style="top: 15%; right: 20%; transform: rotate(10deg);"></div>
+            <h2>Bad Influence</h2>
+            <p>I’m not here to make you feel "safe." I’m here to make you feel everything else. Hope you’re ready for some trouble tonight.</p>
+            <div class="tagline">NO MANNERS ALLOWED ⛓️</div>
+        </div>
+
+        <div class="card" style="z-index: 5;">
+            <div class="kiss" style="top: 30%; left: 40%;"></div>
+            <h2>Hey Sunflower...</h2>
+            <p>I made you a list of all the ways I’m going to ruin your sleep tonight.</p>
+            <div class="tagline">TAP TO START THE TROUBLE 💄</div>
+        </div>
+
+    </div>
+
+    <div class="hint">KEEP TAPPING</div>
+
+    <script>
+        const stack = document.getElementById('mainStack');
+        const cards = document.querySelectorAll('.card');
+        let current = cards.length - 1;
+
+        stack.addEventListener('click', () => {
+            if (current > 0) {
+                cards[current].classList.add('exit');
+                current--;
+            } else {
+                cards.forEach(c => c.classList.remove('exit'));
+                current = cards.length - 1;
+            }
+        });
+    </script>
+
+</body>
+</html>
